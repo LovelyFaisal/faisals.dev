@@ -1,15 +1,14 @@
 ---
-title: محاضرة تعليم الطيور كيفية الطيران
+title: "محاضرة تعليم الطيور كيفية الطيران"
 description: "يعيد هذا المقال قراءة استعارة «تعليم الطيور كيفية الطيران» لنسيم طالب، ويناقش السؤال: هل نتعلّم من المحاضرات الأكاديمية أم من الممارسة؟"
-image: Digital Global Network Map.png
+image: "Digital Global Network Map.png"
 publishedAt: 2026-10-10
-isPublished: false
-slug: lecturing-birds-on-how-to-fly
+isPublished: true
+slug: "lecturing-birds-on-how-to-fly"
 category:
-  name: التعلم
-  slug: learning
+  name: "التعلم"
+  slug: "learning"
 ---
-
 تخيّل مجموعة من الأكاديميين الصُّلع في الستينيات من أعمارهم، من مؤسسات كبرى مثل جامعة هارفارد، يرتدون الرداء الأكاديمي الأسود، ويُلقون محاضرات على الطيور عن كيفية الطيران. يتحدثون بإنجليزية مثقلة بالمصطلحات المعقدة، تتخلّلها المعادلات الرياضية هنا وهناك.
 
 وفجأةً يطير الطائر!

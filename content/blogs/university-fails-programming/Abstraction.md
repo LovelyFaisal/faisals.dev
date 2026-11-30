@@ -1,15 +1,14 @@
 ---
 title: "وهم التعلم الخطي: لماذا تفشل الجامعة في تعليمك البرمجة وعلوم الحاسب؟"
-description: نظرة نقدية حول وهم التعلم الخطي في مناهج علوم الحاسب؛ لماذا يبدو التسلسل الأكاديمي منطقياً على الورق، وكيف يبني عقلك المعرفة فعلياً بطريقة شبكية غير مرتبة؟
-image: Digital Global Network Map.png
-publishedAt: 2026-9-13
-isPublished: false
-slug: university-fails-programming
+description: "نظرة نقدية حول وهم التعلم الخطي في مناهج علوم الحاسب؛ لماذا يبدو التسلسل الأكاديمي منطقياً على الورق، وكيف يبني عقلك المعرفة فعلياً بطريقة شبكية غير مرتبة؟"
+image: "Digital Global Network Map.png"
+publishedAt: 2026-09-13
+isPublished: true
+slug: "university-fails-programming"
 category:
-  name: التعلم
-  slug: learning
+  name: "التعلم"
+  slug: "learning"
 ---
-
 لو سألت ChatGPT عن السبب الأساسي لصعوبة التوظيف في مجال البرمجة، سيجاوبك بجملة واحدة:
 
 السبب هو الفجوة بين المواد التي تدرسها في الجامعة والمهارات المطلوبة في سوق العمل.
