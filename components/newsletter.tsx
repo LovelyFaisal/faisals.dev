@@ -13,7 +13,7 @@ export default function Newsletter() {
           </span>
 
           <div className="flex flex-col gap-2">
-            <h2 className="text-2xl font-bold md:text-3xl">
+            <h2 className="text-xl font-bold md:text-2xl">
               مقال أسبوعيّاً. في البرمجة. مجّاناً.
             </h2>
             <p className="mx-auto max-w-md text-sm leading-relaxed text-[#94A3B8]">
@@ -25,7 +25,7 @@ export default function Newsletter() {
           <Link
             href="/newsletter"
             scroll={false}
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-8 py-3 text-sm font-bold text-white transition-opacity hover:opacity-85"
+            className="inline-flex items-center gap-2 h-10 px-6 rounded-lg bg-primary text-sm font-medium text-white transition-opacity hover:opacity-85"
           >
             اشترك الآن
             <svg

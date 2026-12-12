@@ -2,16 +2,16 @@ import AnimatedItem from "./animated-item";
 import { LuDownload } from "react-icons/lu";
 export default function Hero() {
   return (
-    <section className="pt-[64px] md:pt-24 md:pb-24 pb-8 flex flex-col gap-8">
-      <div className="md:max-w-[75%] flex flex-col gap-6">
+    <section className="pt-14 md:pt-20 pb-10 md:pb-16 flex flex-col gap-7">
+      <div className="max-w-[540px] flex flex-col">
         <AnimatedItem delay={0}>
-          <div className="flex items-center gap-2 text-sm text-primary">
-            <span className="size-2 rotate-45 bg-primary"></span>
+          <div className="flex items-center gap-2 text-[12.5px] text-primary mb-4">
+            <span className="size-1.5 rotate-45 bg-primary"></span>
             مهندس برمجيات Backend · القصيم، السعودية
           </div>
         </AnimatedItem>
         <AnimatedItem delay={0.1}>
-          <h1 className="text-3xl md:text-[40px] font-bold leading-[1.4]">
+          <h1 className="text-[24px] md:text-[30px] font-bold leading-[1.45] mb-4">
             أنا فيصل الحربي.
             <br />
             <span className="font-normal text-[#94A3B8]">
@@ -20,7 +20,7 @@ export default function Hero() {
           </h1>
         </AnimatedItem>
         <AnimatedItem delay={0.2}>
-          <p className="text-[#94A3B8] leading-loose">
+          <p className="text-[14.5px] text-[#94A3B8] leading-[1.9]">
             مهندس برمجيات أركّز على الـ Backend، أصمّم واجهات برمجية وقواعد
             بيانات، وأنشر الخدمات بالحاويات وKubernetes، وأكتب عمّا أتعلّمه في
             الطريق.
@@ -31,16 +31,16 @@ export default function Hero() {
         <div className="flex flex-wrap gap-3">
           <a
             href="#projects"
-            className="bg-primary text-white py-3 px-6 rounded-lg font-medium text-sm hover:opacity-80 transition-opacity"
+            className="inline-flex items-center h-10 px-5 rounded-lg bg-primary text-white text-sm font-medium hover:opacity-85 transition-opacity"
           >
             تصفّح الأعمال
           </a>
           <a
             href="/cv.pdf"
             download
-            className="bg-[#0E0E11] py-3 px-6 rounded-lg font-medium text-sm border border-[#1c1c1c] hover:border-[#292929] transition-colors flex items-center gap-2"
+            className="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-[#0E0E11] border border-[#1c1c1c] text-sm font-medium hover:border-[#292929] transition-colors"
           >
-            <LuDownload />
+            <LuDownload size={15} />
             السيرة الذاتية (PDF)
           </a>
         </div>
