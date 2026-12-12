@@ -1,6 +1,36 @@
 import { defineConfig, s } from "velite";
 import rehypeShiki from "@shikijs/rehype";
 import readingTime from "reading-time";
+import { visit } from "unist-util-visit";
+import { toString } from "hast-util-to-string";
+
+// Give h2/h3 headings an id so the table of contents can link to them
+function rehypeHeadingIds() {
+  return (tree) => {
+    const used = new Map();
+    visit(tree, "element", (node) => {
+      if (node.tagName !== "h2" && node.tagName !== "h3") return;
+      const base =
+        toString(node)
+          .trim()
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}\s-]/gu, "")
+          .replace(/\s+/g, "-") || "section";
+      const count = used.get(base) ?? 0;
+      used.set(base, count + 1);
+      node.properties.id = count ? `${base}-${count}` : base;
+    });
+  };
+}
+
+const decodeHtml = (str) =>
+  str
+    .replace(/<[^>]+>/g, "")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&amp;/g, "&");
 
 
 
@@ -41,7 +71,13 @@ const blog = s
       ...data,
       url: `/blogs/${data.slug}`,
       readingTime: readingTime(data.body),
-      //   toc: headings,
+      toc: [...data.body.matchAll(/<h([23]) id="([^"]+)">(.*?)<\/h\1>/g)].map(
+        ([, level, id, title]) => ({
+          id,
+          title: decodeHtml(title),
+          level: Number(level),
+        }),
+      ),
     };
   });
 
@@ -61,6 +97,7 @@ export default defineConfig({
   },
   markdown: {
     rehypePlugins: [
+      rehypeHeadingIds,
       [
         rehypeShiki, // eslint-disable-line @typescript-eslint/no-explicit-any
         { theme: "github-dark-default" },

@@ -6,6 +6,7 @@ import Link from "next/link";
 import Heading from "@/components/heading";
 import { FaXTwitter } from "react-icons/fa6";
 import CopyButton from "@/components/copy-button";
+import TableOfContents from "@/components/table-of-contents";
 import { FaLinkedinIn } from "react-icons/fa";
 import { MdAccessTime } from "react-icons/md";
 import { CiCalendar } from "react-icons/ci";
@@ -121,7 +122,18 @@ export default async function Page({ params }: BlogProps) {
         <ArticleHeader blog={blog} />
 
         <AnimatedItem delay={0.4}>
-          <div className="flex gap-12">
+          <div className="relative flex gap-12">
+            {blog.toc.length > 1 && (
+              <aside
+                className={`hidden min-[1360px]:block absolute inset-y-0 w-56 ${
+                  blog.ltr ? "left-full ml-10" : "right-full mr-10"
+                }`}
+              >
+                <div className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
+                  <TableOfContents toc={blog.toc} />
+                </div>
+              </aside>
+            )}
             <div
               className="prose
             min-w-0 
@@ -132,6 +144,7 @@ export default async function Page({ params }: BlogProps) {
     max-w-none
     prose-h2:text-white
     prose-h2:mb-4
+    prose-headings:scroll-mt-24
     prose-p:text-slate-300
     prose-li:text-slate-300
     prose-ul:pl-0
