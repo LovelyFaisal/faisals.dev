@@ -3,6 +3,7 @@ import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import Footer from "@/components/footer";
 import "./globals.css";
 import Header from "@/components/header";
+import NavigationProgress from "@/components/progress-provider";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 const IBMPlexSansArabic = IBM_Plex_Sans_Arabic({
@@ -27,6 +28,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl">
       <body className={`${IBMPlexSansArabic.className} antialiased`}>
+        <NavigationProgress />
         <Header />
         {children}
         {modal}
