@@ -8,7 +8,7 @@ import Image from "next/image";
 export default function Skills() {
   const skillCategories = [
     {
-      name: "Languages",
+      name: "لغات البرمجة",
       icon: <FaCode size={16} />,
       skills: [
         {
@@ -22,7 +22,7 @@ export default function Skills() {
       ],
     },
     {
-      name: "Databases",
+      name: "قواعد البيانات",
       icon: <FaDatabase size={16} />,
       skills: [
         {
@@ -40,7 +40,7 @@ export default function Skills() {
       ],
     },
     {
-      name: "Frameworks",
+      name: "أطر العمل",
       icon: <BsStack size={16} />,
       skills: [
         {
@@ -54,7 +54,7 @@ export default function Skills() {
       ],
     },
     {
-      name: "Tools & Technologies",
+      name: "الأدوات والتقنيات",
       icon: <HiOutlineWrenchScrewdriver size={16} />,
       skills: [
         {
@@ -76,7 +76,7 @@ export default function Skills() {
       ],
     },
     {
-      name: "Backend & Infra",
+      name: "الخوادم والبنية التحتية",
       icon: <FaServer size={16} />,
       skills: [
         {
@@ -94,7 +94,7 @@ export default function Skills() {
       ],
     },
     {
-      name: "API Management",
+      name: "إدارة واجهات API",
       icon: <TbApi size={16} />,
       skills: [
         {
@@ -118,7 +118,7 @@ export default function Skills() {
           </p>
         </div>
       </div>
-      <div className="grid md:grid-cols-3 gap-4" dir="ltr">
+      <div className="grid md:grid-cols-3 gap-4">
         {skillCategories.map((category) => {
           return (
             <div
@@ -135,6 +135,7 @@ export default function Skills() {
                 {category.skills.map((skill) => (
                   <div
                     key={skill.name}
+                    dir="ltr"
                     className="flex gap-2 justify-center items-center bg-[#1A1A1C] py-1.5 px-2 text-[#ababab] rounded-md"
                   >
                     <Image
