@@ -57,7 +57,7 @@ export default function Articles() {
       <div className="divide-y divide-white/[0.03]">
         {blogs.map((blog) => {
           if (blog.isPublished) {
-            return <ArticleCard2 key={blog.slug} blog={blog} />;
+            return <ArticleCard2 key={blog.slug} blog={blog} compact />;
           }
         })}
       </div>
