@@ -3,7 +3,6 @@ import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import Footer from "@/components/footer";
 import "./globals.css";
 import Header from "@/components/header";
-import PageTransition from "@/components/page-transition";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 const IBMPlexSansArabic = IBM_Plex_Sans_Arabic({
@@ -29,7 +28,7 @@ export default function RootLayout({
     <html lang="ar" dir="rtl">
       <body className={`${IBMPlexSansArabic.className} antialiased`}>
         <Header />
-        <PageTransition>{children}</PageTransition>
+        {children}
         {modal}
         <Footer />
         <GoogleAnalytics gaId="G-52TTV89PZ1" />
