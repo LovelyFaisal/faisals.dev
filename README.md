@@ -1,60 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# فيصل الحربي — موقع شخصي | Personal Website
 
-## 🚀 فيصل الحربي — موقع شخصي | Personal Portfolio
 **أول قالب موقع شخصي مفتوح المصدر باللغة العربية مبني على Next.js**
 
-## 📺 Demo
-Check out the live version of the project here👇 <br>
-[**faisals.dev**](https://faisals.dev)
+Live: [**faisals.dev**](https://faisals.dev)
 
-## 🛠 Tech Stack
+## About this project & AI
 
-* **Framework:** [Next.js 16] – Leveraged for Server Components and optimal SEO crawling.
-* **Styling:** Tailwind CSS – For a lean, custom UI without the bloat of traditional CSS frameworks.
-* **Animations:** Framer Motion – Implementing "smooth" animation
-* **Content/Data:** [Velite / Markdown] – Decoupled content management for Type-safety.
+This project was started and built **without AI**. Every commit up to and including
+[`f8cd063`](../../commit/f8cd063) on **November 8, 2026** was written by hand, with no AI assistance.
 
-## ✨ Key Features
+After that commit, AI-assisted development was merged into the project. Commits after November 8, 2026 may include AI-written code.
 
-* 📑 **Markdown Blog System:** A structured blog powered by Velite, featuring category filtering, reading time calculation, and a "Related Articles" section. Includes basic social sharing tools and a "Copy URL" button.
-* 🌐 **Arabic-First:** Full Right-to-Left Arabic support.
-* 🎯 **Performance First:** Consistent 100/100 Lighthouse scores.
-* 📱 **Fully Responsive:** Mobile-first design architecture.
-* 🔍 **SEO Optimized:** Everything is SSG to ensure Googlebot archives every detail.
-* 📂 **Type-Safe Content:** Integrated with Velite and Zod to ensure all Markdown content follows a strict schema
-* 🌙 **Modern Dark Mode:** A sophisticated, "eye-candy" dark theme
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, statically generated)
+- **Styling:** Tailwind CSS 4
+- **Animations:** Motion
+- **Content:** Markdown + Velite (type-safe content with a Zod schema)
+- **Font:** IBM Plex Sans Arabic
+
+## Features
+
+- **Markdown blog:** categories, reading time, table of contents, related articles and share links.
+- **Arabic-first:** full right-to-left support.
+- **Static & SEO-friendly:** every page is prerendered.
+- **Responsive, dark design.**
 
 ## Getting Started
 
-First, run the development server:
+Development uses [Bun](https://bun.sh) as the package manager and runtime:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Production uses Node and npm, installing from `package-lock.json`:
 
-## Learn More
+```bash
+npm ci
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+`bun.lock` is git-ignored so production always installs with npm. When you add or update a dependency with Bun, sync the npm lockfile too:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install --package-lock-only
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` — routes and pages
+- `components/` — shared UI components
+- `content/blogs/` — blog posts in Markdown
+- `velite.config.js` — content schema and Markdown processing

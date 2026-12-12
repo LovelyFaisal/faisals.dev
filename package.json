@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev:content": "velite --watch",
+    "dev:content": "bun --bun velite --watch",
+    "dev:next": "bun --bun next dev",
+    "dev": "bun run --parallel dev:content dev:next",
     "build:content": "velite --clean",
-    "dev:next": "next dev",
     "build:next": "next build",
-    "dev": "run-p dev:*",
     "build": "run-s build:*",
     "start": "next start"
   },

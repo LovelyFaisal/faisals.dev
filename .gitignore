@@ -43,3 +43,6 @@ next-env.d.ts
 .velite
 
 /content/blogs/.obsidian
+# bun is the local dev package manager; production installs with npm from package-lock.json
+bun.lock
+bun.lockb

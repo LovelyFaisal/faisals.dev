@@ -15,12 +15,12 @@ export default function Home() {
     <div className="container">
       <Hero />
       {/* <Aboutme /> */}
-      {/* <Education /> */}
 
       <AnimatedItem delay={0.4}>
         <Newsletter />
       </AnimatedItem>
       <Skills />
+      <Education />
       <Articles />
       <Free />
       <Projects />

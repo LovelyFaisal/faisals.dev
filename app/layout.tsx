@@ -5,27 +5,9 @@ import "./globals.css";
 import Header from "@/components/header";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
-import localFont from "next/font/local";
-
 const IBMPlexSansArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "700"],
-});
-
-const customFont = localFont({
-  src: [
-    {
-      path: "./fonts/thmanyahsans-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/thmanyahsans-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-custom",
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -44,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl">
-      <body className={`${customFont.className} antialiased`}>
+      <body className={`${IBMPlexSansArabic.className} antialiased`}>
         <Header />
         {children}
         {modal}
