@@ -72,7 +72,7 @@ const ArticleHeader = ({ blog }: { blog: Blog }) => {
           </Link>
         </AnimatedItem>
 
-        <div className="flex items-center gap-4 mb-4 text-[13.3px] text-[#94A3B8]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 text-[12.5px] text-[#94A3B8]">
           <AnimatedItem delay={0.1}>
             <span className="w-fit bg-[#131316] border border-white/10 px-2 py-1 rounded text-primary font-medium">
               {blog.category.name}
@@ -80,7 +80,7 @@ const ArticleHeader = ({ blog }: { blog: Blog }) => {
           </AnimatedItem>
           <AnimatedItem delay={0.2}>
             <div className="flex gap-1 items-center">
-              <CiCalendar size={16} />
+              <CiCalendar size={15} />
               <span>{publishedAt}</span>
             </div>
           </AnimatedItem>
@@ -98,9 +98,13 @@ const ArticleHeader = ({ blog }: { blog: Blog }) => {
         </div>
 
         <AnimatedItem delay={0}>
-          <h1 className="text-3xl md:text-5xl font-bold mb-6">{blog.title}</h1>
+          <h1 className="text-[26px] md:text-[32px] font-bold leading-[1.4] mb-3">
+            {blog.title}
+          </h1>
         </AnimatedItem>
-        <p className="text-[#94A3B8]">{blog.description}</p>
+        <p className="text-[15px] text-[#94A3B8] leading-relaxed">
+          {blog.description}
+        </p>
       </div>
     </div>
   );
@@ -121,14 +125,15 @@ export default async function Page({ params }: BlogProps) {
     <>
       <ReadingProgress ltr={blog.ltr} />
       <div className="container" dir={blog.ltr ? "ltr" : ""}>
+        <div className="max-w-[700px]">
         <ArticleHeader blog={blog} />
 
         <AnimatedItem delay={0.4}>
           <div className="relative flex gap-12">
             {blog.toc.length > 1 && (
               <aside
-                className={`hidden min-[1360px]:block absolute inset-y-0 w-56 ${
-                  blog.ltr ? "left-full ml-10" : "right-full mr-10"
+                className={`hidden xl:block absolute inset-y-0 w-52 ${
+                  blog.ltr ? "left-full ml-12" : "right-full mr-12"
                 }`}
               >
                 <div className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
@@ -137,22 +142,7 @@ export default async function Page({ params }: BlogProps) {
               </aside>
             )}
             <div
-              className="prose
-            min-w-0 
-    prose-h1:text-3xl
-    prose-h1:font-normal
-    prose-h2:text-[32px]
-    prose-p:break-words
-    max-w-none
-    prose-h2:text-white
-    prose-h2:mb-4
-    prose-headings:scroll-mt-24
-    prose-p:text-slate-300
-    prose-li:text-slate-300
-    prose-ul:pl-0
-    pb-5
-    dark:prose-invert
-    "
+              className="prose dark:prose-invert article min-w-0 max-w-none pb-5 prose-p:break-words prose-headings:scroll-mt-24"
             >
               <div dangerouslySetInnerHTML={{ __html: blog.body }}></div>
             </div>
@@ -168,6 +158,7 @@ export default async function Page({ params }: BlogProps) {
           >
             <FaXTwitter size={16} />
           </a>
+        </div>
         </div>
 
         <div className="flex flex-col gap-6 pb-16 pt-20">

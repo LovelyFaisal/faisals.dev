@@ -212,7 +212,6 @@ svg[id^="mermaid-"] {
   margin-right: auto !important;
   padding: 2rem 0;
 }
-
 /* "#" link next to blog headings, shown on hover */
 .prose .heading-anchor {
   margin-inline-start: 0.5rem;
@@ -227,4 +226,40 @@ svg[id^="mermaid-"] {
 }
 .prose .heading-anchor:hover {
   color: var(--color-primary);
+}
+
+/* blog article typography: smaller text on a narrower column so lines stay a comfortable length */
+.article {
+  font-size: 15.5px;
+  line-height: 2;
+  color: #cbd5e1;
+}
+.article :where(p) {
+  margin-block: 1em;
+}
+.article :where(h2) {
+  font-size: 22px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 2.4em;
+  margin-bottom: 0.5em;
+}
+.article :where(h3) {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-top: 2em;
+  margin-bottom: 0.4em;
+}
+.article :where(ul, ol) {
+  padding-inline-start: 1.25em;
+  margin-block: 1em;
+}
+.article :where(li) {
+  margin-block: 0.25em;
+}
+.article :where(li)::marker {
+  color: #475569;
 }
