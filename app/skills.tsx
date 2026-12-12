@@ -19,6 +19,10 @@ export default function Skills() {
           name: "TypeScript",
           icon: "typescript",
         },
+        {
+          name: "Java",
+          icon: "openjdk/white",
+        },
       ],
     },
     {
