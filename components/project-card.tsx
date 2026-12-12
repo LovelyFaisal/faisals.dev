@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CiCalendar } from "react-icons/ci";
+import { FiCalendar } from "react-icons/fi";
 import { formatProjectDate, type Project } from "@/lib/projects";
 
 interface ProjectCardProps {
@@ -24,8 +24,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       </div>
       <div className="flex flex-col flex-1 pt-5 pb-1 px-1">
         {project.date && (
-          <span className="flex items-center gap-1 text-[12.5px] text-[#64748B] mb-1.5">
-            <CiCalendar size={15} />
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[12.5px] font-medium text-slate-300 mb-2.5">
+            <FiCalendar size={13} className="text-primary" />
             {formatProjectDate(project.date)}
           </span>
         )}

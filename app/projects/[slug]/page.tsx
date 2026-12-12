@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import AnimatedItem from "@/components/animated-item";
 import { formatProjectDate, projects } from "@/lib/projects";
-import { CiCalendar } from "react-icons/ci";
+import { FiCalendar } from "react-icons/fi";
 import {
   FiArrowRight,
   FiBookOpen,
@@ -84,8 +84,8 @@ export default async function Page({ params }: ProjectProps) {
           <AnimatedItem delay={0.1}>
             <div className="flex flex-col gap-2">
               {project.date && (
-                <span className="flex items-center gap-1 text-[12.5px] text-[#94A3B8]">
-                  <CiCalendar size={15} />
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[12.5px] font-medium text-slate-300">
+                  <FiCalendar size={13} className="text-primary" />
                   {formatProjectDate(project.date)}
                 </span>
               )}

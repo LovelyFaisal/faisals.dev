@@ -11,19 +11,27 @@ export interface Project {
   tags: string[];
   demo: string;
   github?: string;
-  // "YYYY-MM", shown as month and year
-  date?: string;
+  // from the CV, "YYYY-MM"; shown as a month-year range
+  date?: { start: string; end: string };
   // project page
   overview: string;
   built: string[];
   result?: { stat?: string; text: string };
 }
 
-export function formatProjectDate(date: string) {
-  return new Date(`${date}-01`).toLocaleDateString("ar-SA-u-ca-gregory", {
+// Gregorian months with Western digits, e.g. "يوليو – أكتوبر 2023"
+const monthName = (month: string) =>
+  new Date(`${month}-01`).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", {
     month: "long",
-    year: "numeric",
   });
+
+export function formatProjectDate(date: { start: string; end: string }) {
+  const startYear = date.start.slice(0, 4);
+  const endYear = date.end.slice(0, 4);
+  if (startYear === endYear) {
+    return `${monthName(date.start)} – ${monthName(date.end)} ${endYear}`;
+  }
+  return `${monthName(date.start)} ${startYear} – ${monthName(date.end)} ${endYear}`;
 }
 
 export const projects: Project[] = [
@@ -35,6 +43,7 @@ export const projects: Project[] = [
       "ثيم رؤية على منصة سلة هو ثيم متجر إلكتروني حديث ومتجاوب، يعيد تصميم واجهة المستخدم للمتجر الالكتروني بتصميم جذاب ويستهدف متاجر الالكترونيات.",
     tags: ["HTML/CSS", "Twig", "JavaScript", "Tailwind CSS"],
     demo: "https://demostore.salla.sa/dev-jejh5blkrkcrcr5t",
+    date: { start: "2023-07", end: "2023-10" },
     overview:
       "ثيم متجر إلكتروني لمنصة سلة، بنيته من الصفر بأداء عالٍ وتجاوب كامل مع جميع الشاشات.",
     built: [
@@ -73,6 +82,7 @@ export const projects: Project[] = [
     tags: ["Java", "Spring Boot", "REST API", "MySQL"],
     demo: "/blog/tree_data_structure/",
     github: "https://github.com/lovelyfaisal/category-system",
+    date: { start: "2026-04", end: "2026-11" },
     overview:
       "واجهة REST API لتصنيفات متداخلة ثنائية اللغة بأي عمق، مبنية بـ Java Spring Boot وMySQL، ترجّع الشجرة كـ JSON جاهز لواجهات العرض.",
     built: [
