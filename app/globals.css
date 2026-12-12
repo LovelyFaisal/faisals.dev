@@ -212,3 +212,19 @@ svg[id^="mermaid-"] {
   margin-right: auto !important;
   padding: 2rem 0;
 }
+
+/* "#" link next to blog headings, shown on hover */
+.prose .heading-anchor {
+  margin-inline-start: 0.5rem;
+  color: #64748b;
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s;
+}
+.prose :is(h2, h3):hover .heading-anchor {
+  opacity: 1;
+}
+.prose .heading-anchor:hover {
+  color: var(--color-primary);
+}

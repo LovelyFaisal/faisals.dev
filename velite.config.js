@@ -4,7 +4,8 @@ import readingTime from "reading-time";
 import { visit } from "unist-util-visit";
 import { toString } from "hast-util-to-string";
 
-// Give h2/h3 headings an id so the table of contents can link to them
+// Give h2/h3 headings an id so the table of contents can link to them,
+// plus a "#" link that shows on hover
 function rehypeHeadingIds() {
   return (tree) => {
     const used = new Map();
@@ -19,12 +20,24 @@ function rehypeHeadingIds() {
       const count = used.get(base) ?? 0;
       used.set(base, count + 1);
       node.properties.id = count ? `${base}-${count}` : base;
+      node.children.push({
+        type: "element",
+        tagName: "a",
+        properties: {
+          href: `#${node.properties.id}`,
+          className: ["heading-anchor"],
+          ariaHidden: "true",
+          tabIndex: -1,
+        },
+        children: [{ type: "text", value: "#" }],
+      });
     });
   };
 }
 
 const decodeHtml = (str) =>
   str
+    .replace(/<a [^>]*class="heading-anchor"[^>]*>#<\/a>/g, "")
     .replace(/<[^>]+>/g, "")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")

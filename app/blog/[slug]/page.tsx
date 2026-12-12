@@ -7,6 +7,7 @@ import Heading from "@/components/heading";
 import { FaXTwitter } from "react-icons/fa6";
 import CopyButton from "@/components/copy-button";
 import TableOfContents from "@/components/table-of-contents";
+import ReadingProgress from "@/components/reading-progress";
 import { FaLinkedinIn } from "react-icons/fa";
 import { MdAccessTime } from "react-icons/md";
 import { CiCalendar } from "react-icons/ci";
@@ -118,6 +119,7 @@ export default async function Page({ params }: BlogProps) {
 
   return (
     <>
+      <ReadingProgress ltr={blog.ltr} />
       <div className="container" dir={blog.ltr ? "ltr" : ""}>
         <ArticleHeader blog={blog} />
 
