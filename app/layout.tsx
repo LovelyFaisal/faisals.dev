@@ -35,7 +35,9 @@ export default function RootLayout({
         </HideOnCourse>
         {children}
         {modal}
-        <Footer />
+        <HideOnCourse>
+          <Footer />
+        </HideOnCourse>
         <GoogleAnalytics gaId="G-52TTV89PZ1" />
       </body>
     </html>
