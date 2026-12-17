@@ -4,6 +4,7 @@ import Footer from "@/components/footer";
 import "./globals.css";
 import Header from "@/components/header";
 import NavigationProgress from "@/components/progress-provider";
+import HideOnCourse from "@/components/hide-on-course";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 const IBMPlexSansArabic = IBM_Plex_Sans_Arabic({
@@ -29,7 +30,9 @@ export default function RootLayout({
     <html lang="ar" dir="rtl">
       <body className={`${IBMPlexSansArabic.className} antialiased`}>
         <NavigationProgress />
-        <Header />
+        <HideOnCourse>
+          <Header />
+        </HideOnCourse>
         {children}
         {modal}
         <Footer />

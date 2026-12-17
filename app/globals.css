@@ -7,6 +7,19 @@
 
 @theme {
   --color-primary: #3b82f6;
+
+  /* course landing page (/course) */
+  --color-paper: #f4efe6;
+  --color-paper-2: #ebe4d6;
+  --color-ink: #16151b;
+  --color-ink-2: #3b3a40;
+  --color-muted: #6e6960;
+  --color-line: #d6cdbb;
+  --color-accent: #e4472a;
+  --color-accent-2: #ff7a59;
+  --color-editor: #15141a;
+  --color-editor-2: #1f1e26;
+  --color-mint: #7fd1ae;
 }
 
 @utility container {
@@ -263,3 +276,37 @@ svg[id^="mermaid-"] {
 .article :where(li)::marker {
   color: #475569;
 }
+
+/* ───── course landing page (/course) ───── */
+.course {
+  line-height: 1.75;
+}
+.course .paper-grid {
+  background-image: linear-gradient(to bottom, rgb(22 21 27 / 0.045) 1px, transparent 1px);
+  background-size: 100% 2.25rem;
+}
+@keyframes course-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.course .cursor {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.15em;
+  background: var(--color-accent-2);
+  vertical-align: text-bottom;
+  animation: course-blink 1.05s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .course .cursor { animation: none; }
+}
+.course details summary::-webkit-details-marker { display: none; }
+.course details[open] .faq-plus { transform: rotate(45deg); }
+
+.course .legal section { margin-bottom: 2.5rem; }
+.course .legal h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem; }
+.course .legal h3 { font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+.course .legal p, .course .legal li { color: var(--color-ink-2); }
+.course .legal ul { list-style: disc; padding-inline-start: 1.4rem; margin: 0.5rem 0; }
+.course .legal li { margin-bottom: 0.35rem; }
+.course .legal a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
