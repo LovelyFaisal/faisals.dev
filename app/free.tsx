@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import ProductCard from "./product-card";
+import PathTestCard from "./path-test-card";
 import DownloadInput from "@/components/download-input";
 import { useState, useEffect } from "react";
 export default function Free() {
@@ -27,8 +28,9 @@ export default function Free() {
           </p> */}
         </div>
       </div>
-      <div className="grid md:grid-cols-1 gap-4">
+      <div className="grid md:grid-cols-2 gap-4">
         <ProductCard setIsOpen={setOpen} />
+        <PathTestCard />
         {isOpen && <DownloadInput setIsOpen={setOpen} />}
       </div>
     </section>
